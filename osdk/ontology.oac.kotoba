@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-1114
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.seniorofficialadminsupport.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-1114")
+  (:iri-base "https://itonami.cloud/ns/senior-official-admin-support#")
+
+  (class :senior-official-admin-support/OfficialOffice
+    (:extends [:kotoba/Resource])
+    (:implements [:senior-official-admin-support/DomainGovernedArtifact])
+    (:primary-key :senior-official-admin-support/entityId)
+    (:required [:senior-official-admin-support/entityId :senior-official-admin-support/officeName :senior-official-admin-support/organizationType :senior-official-admin-support/governorGateEnabled :senior-official-admin-support/lastAuditTimestamp])
+    (:invariant "No action may produce a binding organizational decision or governance directive; all actions must pass authority boundary check before execu")
+    (:meaning "Authority boundary enforcement layer that gates all actor actions against organizational authority constraints"))
+
+  (class :senior-official-admin-support/MemberEngagementRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:senior-official-admin-support/DomainGovernedArtifact])
+    (:primary-key :senior-official-admin-support/entityId)
+    (:required [:senior-official-admin-support/entityId :senior-official-admin-support/memberAlias :senior-official-admin-support/engagementChannel :senior-official-admin-support/engagementScore :senior-official-admin-support/lastContactTimestamp])
+    (:invariant "The actor operates strictly in a staff-support capacity and never represents itself as speaking for or acting on behalf of the organization.")
+    (:meaning "The kotoba actor that orchestrates administrative workflows for the official's office"))
+
+  (class :senior-official-admin-support/PositionPaperDraft
+    (:extends [:kotoba/Resource])
+    (:implements [:senior-official-admin-support/DomainGovernedArtifact])
+    (:primary-key :senior-official-admin-support/entityId)
+    (:required [:senior-official-admin-support/entityId :senior-official-admin-support/paperTitle :senior-official-admin-support/draftVersion :senior-official-admin-support/reviewStatus])
+    (:invariant "Engagement records must be pseudonymized or anonymized; no member PII is stored directly in engagement records.")
+    (:meaning "Sub-actor responsible for member correspondence, scheduling, and engagement tracking"))
+
+  (class :senior-official-admin-support/MeetingScheduleEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:senior-official-admin-support/DomainGovernedArtifact])
+    (:primary-key :senior-official-admin-support/entityId)
+    (:required [:senior-official-admin-support/entityId :senior-official-admin-support/meetingSubject :senior-official-admin-support/scheduledStart :senior-official-admin-support/attendeeCount :senior-official-admin-support/isVirtual])
+    (:invariant "Audit entries are append-only and cannot be modified or deleted; every actor action must produce exactly one audit entry.")
+    (:meaning "Immutable append-only ledger recording all governor-gated actions and authority boundary checks"))
+
+  (class :senior-official-admin-support/MemberConflictEscalation
+    (:extends [:kotoba/Resource])
+    (:implements [:senior-official-admin-support/DomainGovernedArtifact])
+    (:primary-key :senior-official-admin-support/entityId)
+    (:required [:senior-official-admin-support/entityId :senior-official-admin-support/conflictCategory :senior-official-admin-support/severityLevel :senior-official-admin-support/escalatedToOfficial :senior-official-admin-support/escalatedAt])
+    (:invariant "All member conflicts with severity level >= 3 must be escalated to the senior official; no automated resolution path exists for any conflict")
+    (:meaning "Enforcement point that prevents automated resolution of member conflicts and routes them to human official review"))
+
+  (class :senior-official-admin-support/GovernorAuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:senior-official-admin-support/DomainGovernedArtifact])
+    (:primary-key :senior-official-admin-support/entityId)
+    (:required [:senior-official-admin-support/entityId :senior-official-admin-support/actionType :senior-official-admin-support/authorityBoundaryCheck :senior-official-admin-support/governorDecision :senior-official-admin-support/recordedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable audit record capturing governor-gated actions, authority boundary checks, and actor decisions."))
+
+  (relation :senior-official-admin-support/officeEngagementRecords
+    (:from :senior-official-admin-support/OfficialOffice)
+    (:to :senior-official-admin-support/MemberEngagementRecord)
+    (:foreign-key :senior-official-admin-support/entityId))
+
+  (relation :senior-official-admin-support/officePositionPapers
+    (:from :senior-official-admin-support/OfficialOffice)
+    (:to :senior-official-admin-support/PositionPaperDraft)
+    (:foreign-key :senior-official-admin-support/entityId))
+
+  (relation :senior-official-admin-support/officeMeetingEntries
+    (:from :senior-official-admin-support/OfficialOffice)
+    (:to :senior-official-admin-support/MeetingScheduleEntry)
+    (:foreign-key :senior-official-admin-support/entityId))
+
+  (relation :senior-official-admin-support/engagementConflictEscalations
+    (:from :senior-official-admin-support/MemberEngagementRecord)
+    (:to :senior-official-admin-support/MemberConflictEscalation)
+    (:foreign-key :senior-official-admin-support/entityId))
+
+  (relation :senior-official-admin-support/officeAuditEntries
+    (:from :senior-official-admin-support/OfficialOffice)
+    (:to :senior-official-admin-support/GovernorAuditLedgerEntry)
+    (:foreign-key :senior-official-admin-support/entityId))
+
+  (action :senior-official-admin-support/register-member-engagement
+    (:target :senior-official-admin-support/MemberEngagementRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new member engagement record for a contact event, logging the channel and initial interaction details."))
+
+  (action :senior-official-admin-support/initiate-position-paper-draft
+    (:target :senior-official-admin-support/PositionPaperDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new position paper draft at version 1 with review status set to draft, for subsequent official review."))
+
+  (action :senior-official-admin-support/schedule-office-meeting
+    (:target :senior-official-admin-support/MeetingScheduleEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new meeting entry to the office schedule with subject, time, and attendee information."))
+
+  (action :senior-official-admin-support/escalate-member-conflict
+    (:target :senior-official-admin-support/MemberConflictEscalation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates an escalation record for a member conflict, flagging it for human official review and explicitly preventing automated resolution."))
+
+  (action :senior-official-admin-support/record-governor-audit
+    (:target :senior-official-admin-support/GovernorAuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit ledger entry capturing the governor decision and authority boundary check result for any actor action."))
+
+)
