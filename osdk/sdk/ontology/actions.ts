@@ -1,5 +1,3 @@
-export { escalateMemberConflict } from './actions/escalateMemberConflict.js';
-export { initiatePositionPaperDraft } from './actions/initiatePositionPaperDraft.js';
-export { recordGovernorAudit } from './actions/recordGovernorAudit.js';
-export { registerMemberEngagement } from './actions/registerMemberEngagement.js';
-export { scheduleOfficeMeeting } from './actions/scheduleOfficeMeeting.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

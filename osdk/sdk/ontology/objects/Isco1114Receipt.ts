@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OfficialOffice } from './OfficialOffice.js';
+import type { Isco1114SchemeEntry } from './Isco1114SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MeetingScheduleEntry {
+export namespace Isco1114Receipt {
   export type PropertyKeys =
-    | 'attendeeCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVirtual'
-    | 'meetingSubject'
-    | 'scheduledStart'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly office: $SingleLinkAccessor<OfficialOffice>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco1114SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttendeeCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attendeeCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace MeetingScheduleEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +70,39 @@ export namespace MeetingScheduleEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsVirtual'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVirtual: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeetingSubject'
+     *   display name: 'ReceiptId'
      */
-    readonly meetingSubject: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace MeetingScheduleEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MeetingScheduleEntry, MeetingScheduleEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1114Receipt, Isco1114Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MeetingScheduleEntry.Props = keyof MeetingScheduleEntry.Props,
-  > = $Osdk.Instance<MeetingScheduleEntry, OPTIONS, K>;
+    K extends keyof Isco1114Receipt.Props = keyof Isco1114Receipt.Props,
+  > = $Osdk.Instance<Isco1114Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MeetingScheduleEntry.Props = keyof MeetingScheduleEntry.Props,
+    K extends keyof Isco1114Receipt.Props = keyof Isco1114Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MeetingScheduleEntry extends $ObjectTypeDefinition {
+export interface Isco1114Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MeetingScheduleEntry';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1114Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MeetingScheduleEntry.ObjectSet;
-    props: MeetingScheduleEntry.Props;
-    linksType: MeetingScheduleEntry.Links;
-    strictProps: MeetingScheduleEntry.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MeetingScheduleEntry';
-    description: "Records scheduled meetings and events associated with the official's office workflow.";
-    displayName: 'Meeting Schedule Entry';
+    objectSet: Isco1114Receipt.ObjectSet;
+    props: Isco1114Receipt.Props;
+    linksType: Isco1114Receipt.Links;
+    strictProps: Isco1114Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco1114Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-1114.';
+    displayName: 'ISCO-1114 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface MeetingScheduleEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      office: $ObjectMetadata.Link<OfficialOffice, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco1114SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AttendeeCount'
+       *   display name: 'CanonicalTargetId'
        */
-      attendeeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +193,6 @@ export interface MeetingScheduleEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +205,39 @@ export interface MeetingScheduleEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVirtual'
+       *   display name: 'OntologyVerificationState'
        */
-      isVirtual: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeetingSubject'
+       *   display name: 'ReceiptId'
        */
-      meetingSubject: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface MeetingScheduleEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MeetingScheduleEntry';
+    rid: 'ri.Isco1114Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MeetingScheduleEntry = {
+export const Isco1114Receipt = {
   type: 'object',
-  apiName: 'MeetingScheduleEntry',
+  apiName: 'Isco1114Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MeetingScheduleEntry',
+    rid: 'ri.Isco1114Receipt',
   },
-} satisfies MeetingScheduleEntry & { internalDoNotUseMetadata: { rid: string } } as MeetingScheduleEntry;
+} satisfies Isco1114Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco1114Receipt;
